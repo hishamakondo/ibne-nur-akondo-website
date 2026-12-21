@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.3.0' expr:dir='data:blog.languageDirection' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='utf-8'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <title><data:view.title.escaped/></title>
+  <b:include data='blog' name='all-head-content'/>
+
+  <!-- Open Graph & SEO Meta -->
+  <meta expr:content='data:view.title.escaped' property='og:title'/>
+  <meta expr:content='data:view.description.escaped' name='description'/>
+  <meta expr:content='data:view.description.escaped' property='og:description'/>
+  <meta expr:content='data:view.url.canonical' property='og:url'/>
+  <meta content='Ibne Nur Akondo' name='author'/>
+
+  <!-- Google Fonts: Newsreader, Inter, Hind Siliguri & Noto Sans Bengali -->
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap' rel='stylesheet'/>
+
+  <b:skin><![CDATA[
+/*
+-----------------------------------------------
+Blogger Template Name: Ibne Nur Akondo Editorial Theme
+Author: Custom Built for Ibne Nur Akondo
+Palette: Deep Navy (#14243A), Warm Off-White (#F8F7F3), Muted Teal (#367C80), Soft Grey (#E8E9EC), Dark Text (#222831)
+-----------------------------------------------
+*/
+:root {
+  --navy: #14243A;
+  --off-white: #F8F7F3;
+  --surface: #FFFFFF;
+  --teal: #367C80;
+  --teal-hover: #296165;
+  --teal-soft: rgba(54, 124, 128, 0.1);
+  --soft-grey: #E8E9EC;
+  --border-color: #DCDFE5;
+  --text-main: #222831;
+  --text-muted: #525B69;
+  --text-light: #6E7785;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --max-width: 1180px;
+  --font-sans: 'Inter', 'Hind Siliguri', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Newsreader', 'Hind Siliguri', 'Noto Sans Bengali', Georgia, serif;
+}
+
+[data-theme="dark"] {
+  --navy: #E8E9EC;
+  --off-white: #0F1722;
+  --surface: #162232;
+  --teal: #4FA3A8;
+  --teal-hover: #67B8BD;
+  --teal-soft: rgba(79, 163, 168, 0.15);
+  --soft-grey: #1E2D42;
+  --border-color: #2A3C56;
+  --text-main: #F1F3F5;
+  --text-muted: #B0B8C4;
+  --text-light: #8A94A6;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  background-color: var(--off-white);
+  color: var(--text-main);
+  line-height: 1.75;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  color: var(--navy);
+  line-height: 1.3;
+  font-weight: 600;
+}
+a { color: var(--teal); text-decoration: none; }
+a:hover { color: var(--teal-hover); }
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+
+/* Header & Navigation */
+.top-bar { background: #14243A; color: #F8F7F3; font-size: 0.82rem; padding: 0.45rem 0; }
+.top-bar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.site-header { position: sticky; top: 0; z-index: 1000; background: var(--surface); border-bottom: 1px solid var(--border-color); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 74px; gap: 1rem; }
+.brand-name { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 700; color: var(--navy); display: block; }
+.brand-subtitle { font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.main-nav { display: flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; }
+.nav-link { padding: 0.45rem 0.7rem; font-size: 0.9rem; font-weight: 500; color: var(--text-main); border-radius: var(--radius-sm); }
+.nav-link:hover { background: var(--teal-soft); color: var(--teal); }
+.header-actions { display: flex; align-items: center; gap: 0.5rem; }
+.icon-btn { width: 38px; height: 38px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--off-white); color: var(--text-main); cursor: pointer; }
+.search-drawer { display: none; background: var(--surface); border-bottom: 1px solid var(--border-color); padding: 1rem 0; }
+.search-drawer.open { display: block; }
+.search-box-wrap { display: flex; gap: 0.6rem; max-width: 640px; margin: 0 auto; }
+.search-input { flex: 1; padding: 0.65rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--off-white); color: var(--text-main); }
+
+/* Hero */
+.hero-section { padding: 4rem 0 3rem; border-bottom: 1px solid var(--border-color); background: var(--surface); }
+.hero-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 2.5rem; align-items: center; }
+.hero-badge { display: inline-block; padding: 0.3rem 0.8rem; background: var(--teal-soft); color: var(--teal); border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem; }
+.hero-title { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+.hero-intro { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.25rem; }
+.identity-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
+.identity-pill { font-size: 0.8rem; padding: 0.28rem 0.7rem; background: var(--soft-grey); color: var(--text-main); border-radius: var(--radius-sm); }
+.btn { display: inline-flex; align-items: center; padding: 0.7rem 1.3rem; font-size: 0.92rem; font-weight: 600; border-radius: var(--radius-sm); cursor: pointer; border: 1px solid transparent; }
+.btn-primary { background: #14243A; color: #F8F7F3; }
+.btn-primary:hover { background: var(--teal); color: #fff; }
+.btn-outline { border-color: var(--border-color); color: var(--text-main); background: transparent; }
+.hero-card { background: var(--off-white); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem; }
+
+/* Sections & Cards */
+.section { padding: 3.5rem 0; border-bottom: 1px solid var(--border-color); }
+.section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.75rem; flex-wrap: wrap; gap: 1rem; }
+.section-eyebrow { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); font-weight: 700; }
+.topics-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.topic-chip { padding: 0.5rem 1rem; background: var(--surface); border: 1px solid var(--border-color); border-radius: 999px; font-size: 0.86rem; color: var(--text-main); }
+.topic-chip:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+.articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.5rem; }
+.article-card { background: var(--surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; }
+.article-thumb { width: 100%; height: 185px; object-fit: cover; background: var(--soft-grey); }
+.article-body { padding: 1.35rem; display: flex; flex-direction: column; flex: 1; }
+.article-meta { font-size: 0.78rem; color: var(--text-light); margin-bottom: 0.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.article-title { font-size: 1.22rem; margin-bottom: 0.6rem; }
+.article-title a { color: var(--navy); }
+.article-excerpt { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1rem; flex: 1; }
+.cards-grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.5rem; }
+.info-card { background: var(--surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem; }
+
+/* Single Post View */
+.single-post-wrap { max-width: 820px; margin: 2.5rem auto; background: var(--surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2.5rem; }
+.post-body-content { font-size: 1.06rem; line-height: 1.85; margin-top: 1.5rem; }
+.post-body-content h2, .post-body-content h3 { margin-top: 1.75rem; margin-bottom: 0.75rem; }
+.post-body-content img { max-width: 100%; height: auto; border-radius: var(--radius-sm); }
+.toc-container { background: var(--off-white); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 1.25rem; margin: 1.5rem 0; }
+
+/* Footer */
+.site-footer { background: #14243A; color: #F8F7F3; padding: 3.5rem 0 2rem; margin-top: 2rem; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 2rem; margin-bottom: 2.5rem; }
+.footer-col h4, .footer-brand h3 { color: #F8F7F3; margin-bottom: 0.85rem; }
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 0.5rem; }
+.footer-links a { color: rgba(248, 247, 243, 0.8); font-size: 0.9rem; }
+
+@media (max-width: 900px) {
+  .hero-grid, .footer-grid { grid-template-columns: 1fr; }
+  .single-post-wrap { padding: 1.5rem; }
+}
+  ]]></b:skin>
+</head>
+<body>
+  <!-- Top Identity Bar -->
+  <div class='top-bar'>
+    <div class='container top-bar-inner'>
+      <div><strong>Ibne Nur Akondo</strong> • ইবনে নূর আকন্দ — শিক্ষা, গবেষণা, প্রযুক্তি ও চিন্তাশীলতার ডিজিটাল প্রাঙ্গণ</div>
+      <div><a expr:href='data:blog.homepageUrl + &quot;p/contact.html&quot;' style='color:#F8F7F3;'>Contact</a></div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class='site-header'>
+    <div class='container header-inner'>
+      <a class='brand-logo' expr:href='data:blog.homepageUrl'>
+        <span class='brand-name'>Ibne Nur Akondo</span>
+        <span class='brand-subtitle'>Learning • Thinking • Writing • Building</span>
+      </a>
+
+      <nav aria-label='Primary Navigation' class='main-nav'>
+        <a class='nav-link' expr:href='data:blog.homepageUrl'>Home</a>
+        <a class='nav-link' expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>About</a>
+        <a class='nav-link' expr:href='data:blog.homepageUrl + &quot;search&quot;'>Blog</a>
+        <a class='nav-link' expr:href='data:blog.homepageUrl + &quot;p/research-learning.html&quot;'>Research &amp; Learning</a>
+        <a class='nav-link' expr:href='data:blog.homepageUrl + &quot;p/projects.html&quot;'>Projects</a>
+        <a class='nav-link' expr:href='data:blog.homepageUrl + &quot;p/resources.html&quot;'>Resources</a>
+        <a class='nav-link' expr:href='data:blog.homepageUrl + &quot;p/discussion.html&quot;'>Discussion</a>
+        <a class='nav-link' expr:href='data:blog.homepageUrl + &quot;p/contact.html&quot;'>Contact</a>
+      </nav>
+
+      <div class='header-actions'>
+        <button aria-label='Toggle Search' class='icon-btn' onclick='document.getElementById(&quot;search-drawer&quot;).classList.toggle(&quot;open&quot;)'>🔍</button>
+        <button aria-label='Toggle Dark Mode' class='icon-btn' id='blogger-theme-btn' onclick='toggleBloggerTheme()'>🌙</button>
+      </div>
+    </div>
+
+    <!-- Native Blogger Search Drawer -->
+    <div class='search-drawer' id='search-drawer'>
+      <div class='container'>
+        <form expr:action='data:blog.searchUrl' method='get' role='search'>
+          <div class='search-box-wrap'>
+            <input aria-label='Search articles' class='search-input' name='q' placeholder='Search articles in English or বাংলা...' type='search'/>
+            <button class='btn btn-primary' type='submit'>Search</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- Homepage Only Sections: Hero & Featured Topics -->
+  <b:if cond='data:view.isHomepage'>
+    <section class='hero-section'>
+      <div class='container hero-grid'>
+        <div>
+          <span class='hero-badge'>Welcome to My Digital Home • স্বাগতম</span>
+          <h1 class='hero-title'>Learning, Thinking, Writing &amp; Building</h1>
+          <p class='hero-intro'>
+            Hello, I am <strong>Ibne Nur Akondo</strong> (ইবনে নূর আকন্দ). This website is my personal digital home for sharing articles, learning notes, research interests, projects, curated resources, and ideas in English and Bengali.
+          </p>
+          <div class='identity-pills'>
+            <span class='identity-pill'>Student</span>
+            <span class='identity-pill'>Writer &amp; Blogger</span>
+            <span class='identity-pill'>Research Enthusiast</span>
+            <span class='identity-pill'>Technology &amp; AI Learner</span>
+            <span class='identity-pill'>Education &amp; Social Development Enthusiast</span>
+          </div>
+          <div style='display:flex; gap:0.8rem; flex-wrap:wrap;'>
+            <a class='btn btn-primary' href='#latest-articles'>Read Latest Articles</a>
+            <a class='btn btn-outline' expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>About Ibne Nur Akondo</a>
+          </div>
+        </div>
+        <aside class='hero-card'>
+          <h2>Ibne Nur Akondo</h2>
+          <p style='color:var(--teal); font-weight:600; font-size:0.9rem; margin-bottom:0.75rem;'>Student, Writer &amp; Independent Learner</p>
+          <p style='font-size:0.92rem; color:var(--text-muted); margin-bottom:1rem;'>
+            শিক্ষা, গবেষণা, কৃত্রিম বুদ্ধিমত্তা, প্রযুক্তি এবং সমাজ উন্নয়নের নানা বিষয়ে আমার নিয়মিত পাঠ ও ভাবনার সংকলন।
+          </p>
+          <a expr:href='data:blog.homepageUrl + &quot;p/contact.html&quot;' style='font-weight:600; font-size:0.9rem;'>Get in Touch &amp; Collaborate →</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 10 Initial Categories (Dynamic Blogger Label Links) -->
+    <section class='section'>
+      <div class='container'>
+        <div class='section-header'>
+          <div>
+            <div class='section-eyebrow'>Knowledge Domains</div>
+            <h2>Featured Topics &amp; Categories</h2>
+          </div>
+        </div>
+        <div class='topics-grid'>
+          <a class='topic-chip' expr:href='data:blog.homepageUrl + &quot;search/label/Education&quot;'>Education</a>
+          <a class='topic-chip' expr:href='data:blog.homepageUrl + &quot;search/label/Research&quot;'>Research</a>
+          <a class='topic-chip' expr:href='data:blog.homepageUrl + &quot;search/label/Artificial%20Intelligence&quot;'>Artificial Intelligence</a>
+          <a class='topic-chip' expr:href='data:blog.homepageUrl + &quot;search/label/Technology&quot;'>Technology</a>
+          <a class='topic-chip' expr:href='data:blog.homepageUrl + &quot;search/label/Psychology&quot;'>Psychology</a>
+          <a class='topic-chip' expr:href='data:blog.homepageUrl + &quot;search/label/History%20and%20Society&quot;'>History and Society</a>
+          <a class='topic-chip' expr:href='data:blog.homepageUrl + &quot;search/label/Leadership&quot;'>Leadership</a>
+          <a class='topic-chip' expr:href='data:blog.homepageUrl + &quot;search/label/Youth%20Development&quot;'>Youth Development</a>
+          <a class='topic-chip' expr:href='data:blog.homepageUrl + &quot;search/label/Personal%20Reflections&quot;'>Personal Reflections</a>
+          <a class='topic-chip' expr:href='data:blog.homepageUrl + &quot;search/label/Ideas%20and%20Essays&quot;'>Ideas and Essays</a>
+        </div>
+      </div>
+    </section>
+  </b:if>
+
+  <!-- Main CMS Content Section (Dynamic Articles & Static Pages from Blogger Dashboard) -->
+  <main class='container' id='latest-articles' style='padding-top: 2.5rem; padding-bottom: 2.5rem;'>
+    <b:section id='main-blog-section' showaddelement='yes'>
+      <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+        <b:includable id='main' var='this'>
+          <!-- Multi-Post View (Homepage, Blog Archive, Label Filter, Search) -->
+          <b:if cond='data:view.isMultipleItems'>
+            <div class='section-header'>
+              <div>
+                <div class='section-eyebrow'>Published from Blogger Visual Editor</div>
+                <h2>
+                  <b:if cond='data:view.isLabelSearch'>
+                    Category: <data:view.search.label/>
+                  <b:elseif cond='data:view.isSearch'/>
+                    Search Results
+                  <b:else/>
+                    Latest &amp; Featured Articles
+                  </b:if>
+                </h2>
+              </div>
+            </div>
+            <div class='articles-grid'>
+              <b:loop values='data:posts' var='post'>
+                <article class='article-card'>
+                  <b:if cond='data:post.featuredImage'>
+                    <a expr:href='data:post.url'>
+                      <img alt='Featured article illustration' class='article-thumb' expr:src='data:post.featuredImage' loading='lazy'/>
+                    </a>
+                  </b:if>
+                  <div class='article-body'>
+                    <div class='article-meta'>
+                      <span><data:post.date/></span>
+                      <b:if cond='data:post.labels'>
+                        <span>•</span>
+                        <b:loop values='data:post.labels limit 1' var='label'>
+                          <a expr:href='data:label.url' style='font-weight:600;'><data:label.name/></a>
+                        </b:loop>
+                      </b:if>
+                    </div>
+                    <h3 class='article-title'>
+                      <a expr:href='data:post.url'><data:post.title/></a>
+                    </h3>
+                    <p class='article-excerpt'>
+                      <b:eval expr='data:post.snippets.short'/>
+                    </p>
+                    <div style='margin-top:auto; padding-top:0.75rem; border-top:1px solid var(--soft-grey);'>
+                      <a expr:href='data:post.url' style='font-weight:600; font-size:0.86rem;'>Read Full Article →</a>
+                    </div>
+                  </div>
+                </article>
+              </b:loop>
+            </div>
+          </b:if>
+
+          <!-- Single Post or Page View -->
+          <b:if cond='data:view.isSingleItem'>
+            <b:loop values='data:posts' var='post'>
+              <article class='single-post-wrap'>
+                <b:if cond='data:view.isPost'>
+                  <div class='article-meta'>
+                    <span>Published: <data:post.date/></span>
+                    <span>•</span>
+                    <span id='auto-reading-time'>Reading time: 3 min</span>
+                    <span>•</span>
+                    <span>By <strong>Ibne Nur Akondo</strong></span>
+                  </div>
+                </b:if>
+
+                <h1 style='font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 0.6rem 0 1.25rem;'><data:post.title/></h1>
+
+                <b:if cond='data:view.isPost'>
+                  <div class='toc-container' id='auto-toc-box' style='display:none;'>
+                    <strong style='display:block; margin-bottom:0.5rem;'>Table of Contents</strong>
+                    <ul id='auto-toc-list' style='margin-left:1.25rem; font-size:0.9rem;'/>
+                  </div>
+                </b:if>
+
+                <div class='post-body-content' id='post-body-content'>
+                  <data:post.body/>
+                </div>
+
+                <b:if cond='data:view.isPost'>
+                  <!-- Labels / Tags -->
+                  <b:if cond='data:post.labels'>
+                    <div style='margin-top:2rem; display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;'>
+                      <strong>Categories &amp; Tags:</strong>
+                      <b:loop values='data:post.labels' var='label'>
+                        <a class='identity-pill' expr:href='data:label.url'>#<data:label.name/></a>
+                      </b:loop>
+                    </div>
+                  </b:if>
+
+                  <!-- Social Share & Prev/Next Navigation -->
+                  <div style='margin-top:2rem; padding-top:1.25rem; border-top:1px solid var(--border-color); display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;'>
+                    <b:if cond='data:newerPageUrl'>
+                      <a class='btn btn-outline' expr:href='data:newerPageUrl'>← Newer Article</a>
+                    </b:if>
+                    <b:if cond='data:olderPageUrl'>
+                      <a class='btn btn-outline' expr:href='data:olderPageUrl'>Older Article →</a>
+                    </b:if>
+                  </div>
+                </b:if>
+              </article>
+            </b:loop>
+          </b:if>
+        </b:includable>
+      </b:widget>
+    </b:section>
+  </main>
+
+  <!-- Homepage Additional Overview Sections (Research, Projects, Resources, Contact) -->
+  <b:if cond='data:view.isHomepage'>
+    <section class='section'>
+      <div class='container'>
+        <div class='section-header'>
+          <div>
+            <div class='section-eyebrow'>Inquiry, Projects &amp; Shelf</div>
+            <h2>Research Interests, Initiatives &amp; Curated Resources</h2>
+          </div>
+        </div>
+        <div class='cards-grid-3'>
+          <div class='info-card'>
+            <span class='section-eyebrow'>Research &amp; Learning</span>
+            <h3 style='margin:0.4rem 0;'>AI, Education &amp; Cognitive Habits</h3>
+            <p style='font-size:0.92rem; color:var(--text-muted); margin-bottom:1rem;'>
+              Ongoing learning notes on ethical AI for students, bilingual study methods, and accessible education.
+            </p>
+            <a expr:href='data:blog.homepageUrl + &quot;p/research-learning.html&quot;' style='font-weight:600;'>Explore Learning Notes →</a>
+          </div>
+          <div class='info-card'>
+            <span class='section-eyebrow'>Projects &amp; Initiatives</span>
+            <h3 style='margin:0.4rem 0;'>Bilingual Knowledge Archive</h3>
+            <p style='font-size:0.92rem; color:var(--text-muted); margin-bottom:1rem;'>
+              Building open study notes, essay collections, and practical guides in English and Bengali.
+            </p>
+            <a expr:href='data:blog.homepageUrl + &quot;p/projects.html&quot;' style='font-weight:600;'>View Projects →</a>
+          </div>
+          <div class='info-card'>
+            <span class='section-eyebrow'>Resource Library</span>
+            <h3 style='margin:0.4rem 0;'>Recommended Tools &amp; Reading</h3>
+            <p style='font-size:0.92rem; color:var(--text-muted); margin-bottom:1rem;'>
+              Curated free platforms including Google Scholar, Zotero, OpenCourseWare, and study frameworks.
+            </p>
+            <a expr:href='data:blog.homepageUrl + &quot;p/resources.html&quot;' style='font-weight:600;'>Browse Resources →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </b:if>
+
+  <!-- Footer with Built-in Blogger Contact Form Widget -->
+  <footer class='site-footer'>
+    <div class='container'>
+      <div class='footer-grid'>
+        <div class='footer-brand'>
+          <h3>Ibne Nur Akondo</h3>
+          <p style='opacity:0.85; font-size:0.9rem;'>
+            Student • Writer &amp; Blogger • Research Enthusiast • Technology &amp; AI Learner • Education &amp; Social Development Enthusiast.
+          </p>
+        </div>
+        <div class='footer-col'>
+          <h4>Pages</h4>
+          <ul class='footer-links'>
+            <li><a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>About</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;p/research-learning.html&quot;'>Research &amp; Learning</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;p/projects.html&quot;'>Projects</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;p/resources.html&quot;'>Resources</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;p/discussion.html&quot;'>Discussion</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;p/privacy-policy.html&quot;'>Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class='footer-col'>
+          <h4>Categories</h4>
+          <ul class='footer-links'>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Education&quot;'>Education</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Research&quot;'>Research</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Artificial%20Intelligence&quot;'>Artificial Intelligence</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Technology&quot;'>Technology</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Youth%20Development&quot;'>Youth Development</a></li>
+          </ul>
+        </div>
+        <div class='footer-col'>
+          <h4>Quick Message</h4>
+          <b:section id='footer-contact-section' showaddelement='yes'>
+            <b:widget id='ContactForm1' locked='false' title='Contact Form' type='ContactForm' version='2' visible='true'>
+              <b:includable id='main'>
+                <form name='contact-form'>
+                  <input class='search-input' expr:id='data:widget.instanceId + &quot;_contact-form-name&quot;' name='name' placeholder='Your Name' style='width:100%; margin-bottom:0.5rem;' type='text'/>
+                  <input class='search-input' expr:id='data:widget.instanceId + &quot;_contact-form-email&quot;' name='email' placeholder='Your Email *' style='width:100%; margin-bottom:0.5rem;' type='email'/>
+                  <textarea class='search-input' expr:id='data:widget.instanceId + &quot;_contact-form-email-message&quot;' name='email-message' placeholder='Your Message *' rows='3' style='width:100%; margin-bottom:0.5rem;'/>
+                  <input class='btn btn-primary' expr:id='data:widget.instanceId + &quot;_contact-form-submit&quot;' style='background:#367C80; width:100%;' type='button' value='Send Message'/>
+                  <div expr:id='data:widget.instanceId + &quot;_contact-form-error-message&quot;'/>
+                  <div expr:id='data:widget.instanceId + &quot;_contact-form-success-message&quot;'/>
+                </form>
+              </b:includable>
+            </b:widget>
+          </b:section>
+        </div>
+      </div>
+      <div style='padding-top:1.5rem; border-top:1px solid rgba(255,255,255,0.12); font-size:0.84rem; opacity:0.75;'>
+        &#169; 2026 Ibne Nur Akondo. Powered by Google Blogger Visual CMS.
+      </div>
+    </div>
+  </footer>
+
+  <script type='text/javascript'>
+  //<![CDATA[
+    // Theme Toggle
+    (function() {
+      var saved = localStorage.getItem('ina_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+    function toggleBloggerTheme() {
+      var cur = document.documentElement.getAttribute('data-theme') || 'light';
+      var next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ina_theme', next);
+    }
+
+    // Auto Reading Time & Auto Table of Contents on Single Post
+    document.addEventListener('DOMContentLoaded', function() {
+      var bodyEl = document.getElementById('post-body-content');
+      if (!bodyEl) return;
+
+      var text = bodyEl.innerText || '';
+      var words = text.trim().split(/\s+/).length;
+      var min = Math.max(1, Math.ceil(words / 180));
+      var rtEl = document.getElementById('auto-reading-time');
+      if (rtEl) rtEl.textContent = min + ' min read';
+
+      var headings = bodyEl.querySelectorAll('h2, h3');
+      var tocBox = document.getElementById('auto-toc-box');
+      var tocList = document.getElementById('auto-toc-list');
+      if (headings.length >= 2 && tocBox && tocList) {
+        tocBox.style.display = 'block';
+        headings.forEach(function(h, idx) {
+          var id = 'heading-' + (idx + 1);
+          h.id = id;
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = '#' + id;
+          a.textContent = h.textContent;
+          li.appendChild(a);
+          tocList.appendChild(li);
+        });
+      }
+    });
+  //]]>
+  </script>
+</body>
+</html>

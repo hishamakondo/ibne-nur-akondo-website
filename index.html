@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ibne Nur Akondo — Learning, Thinking, Writing &amp; Building</title>
+  <meta name="description" content="Personal digital home of Ibne Nur Akondo (ইবনে নূর আকন্দ) — Student, Writer &amp; Blogger, Research Enthusiast, Technology &amp; AI Learner, and Education &amp; Social Development Enthusiast." />
+  <meta name="author" content="Ibne Nur Akondo" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ibnenurakondo.blogspot.com/" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ibne Nur Akondo — Learning, Thinking, Writing &amp; Building" />
+  <meta property="og:description" content="Articles, learning notes, research interests, projects, curated resources, and essays in English and Bengali by Ibne Nur Akondo." />
+  <meta property="og:site_name" content="Ibne Nur Akondo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ibne Nur Akondo — Learning, Thinking, Writing &amp; Building" />
+  <meta name="twitter:description" content="Personal portfolio, blog, research &amp; learning journal, and resource library of Ibne Nur Akondo." />
+
+  <!-- Google Fonts: Newsreader (Editorial Serif), Inter (UI Sans), Hind Siliguri & Noto Sans Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ibne Nur Akondo",
+    "alternateName": "ইবনে নূর আকন্দ",
+    "description": "Student, Writer and Blogger, Research Enthusiast, Technology and AI Learner, Education and Social Development Enthusiast.",
+    "url": "https://ibnenurakondo.blogspot.com/"
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Editorial Identity Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-tagline">
+        <strong>Ibne Nur Akondo</strong> • <span class="bn-text">ইবনে নূর আকন্দ — শিক্ষা, গবেষণা, প্রযুক্তি ও চিন্তাশীলতার ডিজিটাল প্রাঙ্গণ</span>
+      </div>
+      <div class="top-bar-links">
+        <a href="#blog" onclick="event.preventDefault(); navigateTo('blog')">English &amp; বাংলা Articles</a>
+        <span>•</span>
+        <a href="#contact" onclick="event.preventDefault(); navigateTo('contact')">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" onclick="event.preventDefault(); navigateTo('home')">
+        <span class="brand-name">Ibne Nur Akondo</span>
+        <span class="brand-subtitle">Learning • Thinking • Writing • Building</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <button class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</button>
+        <button class="nav-link" data-page="about" onclick="navigateTo('about')">About</button>
+        <button class="nav-link" data-page="blog" onclick="navigateTo('blog')">Blog</button>
+        <button class="nav-link" data-page="research" onclick="navigateTo('research')">Research &amp; Learning</button>
+        <button class="nav-link" data-page="projects" onclick="navigateTo('projects')">Projects</button>
+        <button class="nav-link" data-page="resources" onclick="navigateTo('resources')">Resources</button>
+        <button class="nav-link" data-page="discussion" onclick="navigateTo('discussion')">Discussion</button>
+        <button class="nav-link" data-page="contact" onclick="navigateTo('contact')">Contact</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="search-toggle-btn" aria-label="Search articles" title="Search articles">
+          🔍
+        </button>
+        <button class="icon-btn" id="theme-toggle-btn" aria-label="Toggle dark or light theme" title="Toggle Dark/Light Mode">
+          🌙
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-drawer" id="search-drawer">
+      <div class="container">
+        <form class="search-box-wrap" id="global-search-form" role="search">
+          <input
+            type="search"
+            id="global-search-input"
+            class="search-input"
+            placeholder="Search articles, topics, or keywords (English / বাংলা)..."
+            aria-label="Search articles"
+          />
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dynamic Main Content Container -->
+  <main id="main-content" tabindex="-1"></main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Ibne Nur Akondo</h3>
+          <p class="bn-text" style="margin-bottom: 0.5rem;">ইবনে নূর আকন্দ — শিক্ষার্থী, লেখক ও ব্লগার</p>
+          <p>
+            A personal digital home dedicated to learning, thinking, writing, and building across education, research, artificial intelligence, technology, and social development.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#home" onclick="event.preventDefault(); navigateTo('home')">Home</a></li>
+            <li><a href="#about" onclick="event.preventDefault(); navigateTo('about')">About</a></li>
+            <li><a href="#blog" onclick="event.preventDefault(); navigateTo('blog')">Blog &amp; Essays</a></li>
+            <li><a href="#research" onclick="event.preventDefault(); navigateTo('research')">Research &amp; Learning</a></li>
+            <li><a href="#projects" onclick="event.preventDefault(); navigateTo('projects')">Projects</a></li>
+            <li><a href="#resources" onclick="event.preventDefault(); navigateTo('resources')">Resources</a></li>
+            <li><a href="#discussion" onclick="event.preventDefault(); navigateTo('discussion')">Discussion</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Key Categories</h4>
+          <ul class="footer-links">
+            <li><a href="#blog" onclick="event.preventDefault(); filterByCategory('Education')">Education</a></li>
+            <li><a href="#blog" onclick="event.preventDefault(); filterByCategory('Research')">Research</a></li>
+            <li><a href="#blog" onclick="event.preventDefault(); filterByCategory('Artificial Intelligence')">Artificial Intelligence</a></li>
+            <li><a href="#blog" onclick="event.preventDefault(); filterByCategory('Technology')">Technology</a></li>
+            <li><a href="#blog" onclick="event.preventDefault(); filterByCategory('Youth Development')">Youth Development</a></li>
+            <li><a href="#blog" onclick="event.preventDefault(); filterByCategory('Ideas and Essays')">Ideas and Essays</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect &amp; Policies</h4>
+          <ul class="footer-links">
+            <li><a href="https://facebook.com/" target="_blank" rel="noopener noreferrer">Facebook (Editable)</a></li>
+            <li><a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn (Editable)</a></li>
+            <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer">X / Twitter (Editable)</a></li>
+            <li><a href="#contact" onclick="event.preventDefault(); navigateTo('contact')">Contact Form</a></li>
+            <li><a href="#privacy" onclick="event.preventDefault(); navigateTo('privacy')">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 <strong>Ibne Nur Akondo</strong>. All rights reserved.</div>
+        <div>Built for zero-cost hosting, fast reading &amp; easy visual publishing.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

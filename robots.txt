@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /search
+
+Sitemap: https://ibnenurakondo.blogspot.com/sitemap.xml
+Sitemap: https://ibnenurakondo.blogspot.com/sitemap-pages.xml
