@@ -1,0 +1,246 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted admin role marker document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["admin"] },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Editable public profile, hero content, social links, and About page content.",
+      "type": "object",
+      "properties": {
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ownerNameBn": { "type": "string", "maxLength": 160 },
+        "headline": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "heroBadge": { "type": "string", "maxLength": 120 },
+        "heroIntro": { "type": "string", "maxLength": 1200 },
+        "heroRole": { "type": "string", "maxLength": 160 },
+        "heroQuote": { "type": "string", "maxLength": 500 },
+        "heroNoteBn": { "type": "string", "maxLength": 600 },
+        "avatarUrl": { "type": "string", "maxLength": 2048 },
+        "contactEmail": { "type": "string", "maxLength": 254 },
+        "socialFacebook": { "type": "string", "maxLength": 500 },
+        "socialLinkedin": { "type": "string", "maxLength": 500 },
+        "socialGithub": { "type": "string", "maxLength": 500 },
+        "socialX": { "type": "string", "maxLength": 500 },
+        "aboutTitle": { "type": "string", "maxLength": 160 },
+        "aboutSubtitleBn": { "type": "string", "maxLength": 240 },
+        "aboutBody": { "type": "string", "maxLength": 15000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerName", "headline", "updatedAt"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Bilingual blog post, essay, or learning article with draft/published state.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "lang": { "type": "string", "enum": ["en", "bn"] },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "featured": { "type": "boolean" },
+        "tags": { "type": "array", "description": "Up to 10 short topic tags" },
+        "excerpt": { "type": "string", "maxLength": 600 },
+        "content": { "type": "string", "maxLength": 120000 },
+        "coverUrl": { "type": "string", "maxLength": 2048 },
+        "coverPreset": { "type": "string", "enum": ["navy", "slate", "teal", "terracotta", "forest", "custom"] },
+        "coverTitle": { "type": "string", "maxLength": 120 },
+        "coverSubtitle": { "type": "string", "maxLength": 180 },
+        "imageAlt": { "type": "string", "maxLength": 240 },
+        "publishDate": { "type": "string", "maxLength": 32 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "category", "lang", "status", "featured", "tags", "excerpt", "content", "coverPreset", "publishDate", "authorId", "authorName", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Public reader comment on a published article (no PII stored).",
+      "type": "object",
+      "properties": {
+        "articleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 2500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["articleId", "authorId", "authorName", "content", "createdAt", "updatedAt"]
+    },
+    "ArticleLike": {
+      "title": "ArticleLike",
+      "description": "One-per-user appreciation marker on a published article (no PII stored).",
+      "type": "object",
+      "properties": {
+        "articleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["articleId", "userId", "createdAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Personal project, initiative, or writing archive entry.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Active", "Ongoing", "Completed", "Idea"] },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "linkText": { "type": "string", "maxLength": 80 },
+        "targetUrl": { "type": "string", "maxLength": 1024 },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "status", "description", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "ResearchItem": {
+      "title": "ResearchItem",
+      "description": "Research interest, inquiry theme, or learning journal track.",
+      "type": "object",
+      "properties": {
+        "area": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "status": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "relatedCategory": { "type": "string", "maxLength": 80 },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["area", "status", "description", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "ResourceItem": {
+      "title": "ResourceItem",
+      "description": "Curated book, tool, course, or reference link for learners.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "type": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "url": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "type", "description", "url", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "DiscussionPrompt": {
+      "title": "DiscussionPrompt",
+      "description": "Bilingual open question encouraging thoughtful reader dialogue.",
+      "type": "object",
+      "properties": {
+        "topic": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "question": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "bnQuestion": { "type": "string", "maxLength": 600 },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["topic", "question", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "DiscussionResponse": {
+      "title": "DiscussionResponse",
+      "description": "Reader response to an open discussion question (no PII stored).",
+      "type": "object",
+      "properties": {
+        "discussionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 2500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["discussionId", "authorId", "authorName", "content", "createdAt", "updatedAt"]
+    },
+    "PrivateNote": {
+      "title": "PrivateNote",
+      "description": "Owner-only private idea, outline, or reading note in Creator Studio.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 80 },
+        "content": { "type": "string", "maxLength": 40000 },
+        "pinned": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "pinned", "ownerId", "createdAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Visitor contact form submission containing PII — readable strictly by admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["unread", "read"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role documents readable only by self or existing admins."
+    },
+    "/site_settings/{docId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Publicly readable site profile and About content; admin write only."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Published articles readable by all; drafts and writes restricted to admin."
+    },
+    "/articles/{articleId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Reader comments on published articles."
+    },
+    "/articles/{articleId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/ArticleLike" },
+      "description": "One-per-user likes on published articles."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Portfolio projects and initiatives."
+    },
+    "/research/{researchId}": {
+      "schema": { "$ref": "#/entities/ResearchItem" },
+      "description": "Research interests and learning journal entries."
+    },
+    "/resources/{resourceId}": {
+      "schema": { "$ref": "#/entities/ResourceItem" },
+      "description": "Curated learning and research resources."
+    },
+    "/discussions/{discussionId}": {
+      "schema": { "$ref": "#/entities/DiscussionPrompt" },
+      "description": "Open discussion prompts."
+    },
+    "/discussions/{discussionId}/responses/{responseId}": {
+      "schema": { "$ref": "#/entities/DiscussionResponse" },
+      "description": "Reader responses under discussion prompts."
+    },
+    "/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/PrivateNote" },
+      "description": "Owner-only private writing notes and article ideas."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Visitor contact submissions (write-only for public, admin-only read)."
+    }
+  }
+}

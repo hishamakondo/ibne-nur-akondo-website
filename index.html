@@ -23,8 +23,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js" defer></script>
+
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/styles.css" />
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -40,17 +43,18 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
 
   <!-- Top Editorial Identity Bar -->
   <div class="top-bar">
     <div class="container top-bar-inner">
       <div class="top-bar-tagline">
-        <strong>Ibne Nur Akondo</strong> • <span class="bn-text">ইবনে নূর আকন্দ — শিক্ষা, গবেষণা, প্রযুক্তি ও চিন্তাশীলতার ডিজিটাল প্রাঙ্গণ</span>
+        <strong id="topbar-owner">Ibne Nur Akondo</strong> • <span id="topbar-bn" class="bn-text">ইবনে নূর আকন্দ — শিক্ষা, গবেষণা, প্রযুক্তি ও চিন্তাশীলতার ডিজিটাল প্রাঙ্গণ</span>
       </div>
       <div class="top-bar-links">
-        <a href="#blog" onclick="event.preventDefault(); navigateTo('blog')">English &amp; বাংলা Articles</a>
+        <a href="#blog" data-nav="blog">English &amp; বাংলা Articles</a>
         <span>•</span>
-        <a href="#contact" onclick="event.preventDefault(); navigateTo('contact')">Contact</a>
+        <a href="#contact" data-nav="contact">Contact</a>
       </div>
     </div>
   </div>
@@ -58,31 +62,38 @@
   <!-- Main Header & Navigation -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#home" class="brand-logo" onclick="event.preventDefault(); navigateTo('home')">
-        <span class="brand-name">Ibne Nur Akondo</span>
+      <a href="#home" class="brand-logo" data-nav="home">
+        <span class="brand-name" id="header-brand-name">Ibne Nur Akondo</span>
         <span class="brand-subtitle">Learning • Thinking • Writing • Building</span>
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
-        <button class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</button>
-        <button class="nav-link" data-page="about" onclick="navigateTo('about')">About</button>
-        <button class="nav-link" data-page="blog" onclick="navigateTo('blog')">Blog</button>
-        <button class="nav-link" data-page="research" onclick="navigateTo('research')">Research &amp; Learning</button>
-        <button class="nav-link" data-page="projects" onclick="navigateTo('projects')">Projects</button>
-        <button class="nav-link" data-page="resources" onclick="navigateTo('resources')">Resources</button>
-        <button class="nav-link" data-page="discussion" onclick="navigateTo('discussion')">Discussion</button>
-        <button class="nav-link" data-page="contact" onclick="navigateTo('contact')">Contact</button>
+        <button type="button" class="nav-link active" data-page="home">Home</button>
+        <button type="button" class="nav-link" data-page="about">About</button>
+        <button type="button" class="nav-link" data-page="blog">Blog</button>
+        <button type="button" class="nav-link" data-page="research">Research</button>
+        <button type="button" class="nav-link" data-page="projects">Projects</button>
+        <button type="button" class="nav-link" data-page="resources">Resources</button>
+        <button type="button" class="nav-link" data-page="discussion">Discussion</button>
+        <button type="button" class="nav-link" data-page="contact">Contact</button>
       </nav>
 
       <div class="header-actions">
-        <button class="icon-btn" id="search-toggle-btn" aria-label="Search articles" title="Search articles">
-          🔍
+        <button type="button" class="icon-btn" id="search-toggle-btn" aria-label="Search articles" title="Search articles">
+          <i data-lucide="search"></i>
         </button>
-        <button class="icon-btn" id="theme-toggle-btn" aria-label="Toggle dark or light theme" title="Toggle Dark/Light Mode">
-          🌙
+        <button type="button" class="icon-btn" id="bookmarks-nav-btn" aria-label="Saved Reading List" title="Reading List">
+          <i data-lucide="bookmark"></i>
         </button>
-        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">
-          ☰
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Switch to dark mode" title="Toggle Dark/Light Mode">
+          <i data-lucide="moon"></i>
+        </button>
+        <button type="button" class="btn btn-studio-nav" id="studio-nav-btn" data-page="studio" aria-label="Open Creator Studio">
+          <i data-lucide="pen-line"></i>
+          <span>Studio</span>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+          <i data-lucide="menu"></i>
         </button>
       </div>
     </div>
@@ -112,8 +123,8 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <h3>Ibne Nur Akondo</h3>
-          <p class="bn-text" style="margin-bottom: 0.5rem;">ইবনে নূর আকন্দ — শিক্ষার্থী, লেখক ও ব্লগার</p>
+          <h3 id="footer-owner">Ibne Nur Akondo</h3>
+          <p class="bn-text" id="footer-owner-bn" style="margin-bottom: 0.5rem;">ইবনে নূর আকন্দ — শিক্ষার্থী, লেখক ও ব্লগার</p>
           <p>
             A personal digital home dedicated to learning, thinking, writing, and building across education, research, artificial intelligence, technology, and social development.
           </p>
@@ -122,47 +133,63 @@
         <div class="footer-col">
           <h4>Navigation</h4>
           <ul class="footer-links">
-            <li><a href="#home" onclick="event.preventDefault(); navigateTo('home')">Home</a></li>
-            <li><a href="#about" onclick="event.preventDefault(); navigateTo('about')">About</a></li>
-            <li><a href="#blog" onclick="event.preventDefault(); navigateTo('blog')">Blog &amp; Essays</a></li>
-            <li><a href="#research" onclick="event.preventDefault(); navigateTo('research')">Research &amp; Learning</a></li>
-            <li><a href="#projects" onclick="event.preventDefault(); navigateTo('projects')">Projects</a></li>
-            <li><a href="#resources" onclick="event.preventDefault(); navigateTo('resources')">Resources</a></li>
-            <li><a href="#discussion" onclick="event.preventDefault(); navigateTo('discussion')">Discussion</a></li>
+            <li><a href="#home" data-nav="home">Home</a></li>
+            <li><a href="#about" data-nav="about">About</a></li>
+            <li><a href="#blog" data-nav="blog">Blog &amp; Essays</a></li>
+            <li><a href="#research" data-nav="research">Research &amp; Learning</a></li>
+            <li><a href="#projects" data-nav="projects">Projects</a></li>
+            <li><a href="#resources" data-nav="resources">Resources</a></li>
+            <li><a href="#discussion" data-nav="discussion">Discussion</a></li>
+            <li><a href="#bookmarks" data-nav="bookmarks">Reading List</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Key Categories</h4>
           <ul class="footer-links">
-            <li><a href="#blog" onclick="event.preventDefault(); filterByCategory('Education')">Education</a></li>
-            <li><a href="#blog" onclick="event.preventDefault(); filterByCategory('Research')">Research</a></li>
-            <li><a href="#blog" onclick="event.preventDefault(); filterByCategory('Artificial Intelligence')">Artificial Intelligence</a></li>
-            <li><a href="#blog" onclick="event.preventDefault(); filterByCategory('Technology')">Technology</a></li>
-            <li><a href="#blog" onclick="event.preventDefault(); filterByCategory('Youth Development')">Youth Development</a></li>
-            <li><a href="#blog" onclick="event.preventDefault(); filterByCategory('Ideas and Essays')">Ideas and Essays</a></li>
+            <li><a href="#blog" data-cat="Education">Education</a></li>
+            <li><a href="#blog" data-cat="Research">Research</a></li>
+            <li><a href="#blog" data-cat="Artificial Intelligence">Artificial Intelligence</a></li>
+            <li><a href="#blog" data-cat="Technology">Technology</a></li>
+            <li><a href="#blog" data-cat="Youth Development">Youth Development</a></li>
+            <li><a href="#blog" data-cat="Ideas and Essays">Ideas and Essays</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Connect &amp; Policies</h4>
+          <h4>Connect &amp; Studio</h4>
           <ul class="footer-links">
-            <li><a href="https://facebook.com/" target="_blank" rel="noopener noreferrer">Facebook (Editable)</a></li>
-            <li><a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn (Editable)</a></li>
-            <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer">X / Twitter (Editable)</a></li>
-            <li><a href="#contact" onclick="event.preventDefault(); navigateTo('contact')">Contact Form</a></li>
-            <li><a href="#privacy" onclick="event.preventDefault(); navigateTo('privacy')">Privacy Policy</a></li>
+            <li><a id="footer-social-fb" href="https://facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+            <li><a id="footer-social-li" href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a id="footer-social-gh" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a id="footer-social-x" href="https://x.com/" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
+            <li><a href="#contact" data-nav="contact">Contact Form</a></li>
+            <li><a href="#studio" data-nav="studio">Creator Studio</a></li>
+            <li><a href="#privacy" data-nav="privacy">Privacy Policy</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; 2026 <strong>Ibne Nur Akondo</strong>. All rights reserved.</div>
-        <div>Built for zero-cost hosting, fast reading &amp; easy visual publishing.</div>
+        <div>&copy; 2026 <strong id="footer-copy-owner">Ibne Nur Akondo</strong>. All rights reserved.</div>
+        <div>Personal writing, learning &amp; publishing space.</div>
       </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <!-- Toast Notification Region -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Accessible Confirmation Modal -->
+  <dialog id="confirm-dialog" class="confirm-dialog">
+    <h3 id="confirm-dialog-title">Confirm Action</h3>
+    <p id="confirm-dialog-message">Are you sure?</p>
+    <div class="confirm-dialog-actions">
+      <button type="button" class="btn btn-outline" id="confirm-dialog-cancel">Cancel</button>
+      <button type="button" class="btn btn-danger" id="confirm-dialog-ok">Confirm</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
 </body>
 </html>
